@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGS Maha Niveda - Maha Tenders | Smart Tender Tracking App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        mahaBlue: '#072a60',
+                        mahaDarkBlue: '#041a3d',
+                        mahaOrange: '#f36c21',
+                        mahaLightBlue: '#eaf2fa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Custom SVG Logo -->
+            <a href="#" class="flex items-center shrink-0" aria-label="SGS Maha Niveda Home">
+                <svg viewBox="0 0 640 180" class="h-12 sm:h-14 w-auto" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M55,50 L75,40 L95,22 L118,20 L125,38 L145,45 L168,38 L195,48 L212,68 L205,95 L182,115 L178,145 L155,152 L135,140 L105,150 L78,148 L60,122 L48,95 L42,68 Z" fill="#072a60"/>
+                    <g transform="translate(88, 38) rotate(-6)">
+                        <rect x="0" y="0" width="84" height="106" rx="6" fill="#ffffff" stroke="#072a60" stroke-width="4"/>
+                        <text x="42" y="24" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#072a60" text-anchor="middle">TENDER</text>
+                        <rect x="12" y="34" width="45" height="4" rx="2" fill="#4b9cd3"/>
+                        <rect x="12" y="44" width="60" height="4" rx="2" fill="#4b9cd3"/>
+                        <rect x="12" y="54" width="40" height="4" rx="2" fill="#4b9cd3"/>
+                        <g transform="translate(36, 62) rotate(35)">
+                            <rect x="0" y="0" width="12" height="24" rx="2" fill="#072a60"/>
+                            <rect x="-4" y="6" width="20" height="6" rx="1" fill="#072a60"/>
+                            <rect x="12" y="9" width="24" height="5" rx="2" fill="#072a60"/>
+                        </g>
+                        <rect x="26" y="88" width="38" height="6" rx="2" fill="#072a60"/>
+                    </g>
+                    <path d="M22,125 C-5,150 45,168 125,142 C188,122 225,85 208,65 C200,55 178,52 162,56 C185,54 195,62 195,72 C195,95 148,132 82,144 C42,151 20,140 32,122 Z" fill="#f36c21"/>
+                    <line x1="238" y1="25" x2="238" y2="155" stroke="#072a60" stroke-width="4" stroke-linecap="round"/>
+                    <text x="256" y="72" font-family="Inter, sans-serif" font-weight="800" font-size="56" fill="#072a60" letter-spacing="1">SGS</text>
+                    <g transform="translate(410, 12) scale(0.85)" fill="#5c9ad2">
+                        <path d="M20,68 L20,42 L32,42 L32,32 L68,32 L68,18 L76,12 L84,18 L84,32 L120,32 L120,18 L128,12 L136,18 L136,32 L172,32 L172,42 L184,42 L184,68 Z" fill="#7bb2e3"/>
+                        <path d="M88,68 L88,48 A14,14 0 0,1 116,48 L116,68 Z" fill="#ffffff"/>
+                        <path d="M40,68 L40,54 A8,8 0 0,1 56,54 L56,68 Z" fill="#ffffff"/>
+                        <path d="M148,68 L148,54 A8,8 0 0,1 164,54 L164,68 Z" fill="#ffffff"/>
+                        <rect x="65" y="28" width="74" height="5" fill="#2c6fa8"/>
+                        <rect x="28" y="38" width="148" height="4" fill="#2c6fa8"/>
+                        <rect x="0" y="68" width="210" height="3" fill="#2c6fa8"/>
+                    </g>
+                    <text x="256" y="122" font-family="Inter, sans-serif" font-weight="800" font-size="48" fill="#072a60">Maha Niveda</text>
+                    <rect x="256" y="132" width="355" height="34" rx="17" fill="#072a60"/>
+                    <text x="433" y="156" font-family="Inter, sans-serif" font-weight="700" font-size="24" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">— Maha Tenders —</text>
+                    <path d="M256,174 Q420,164 610,174" stroke="#f36c21" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                </svg>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#features" class="hover:text-mahaBlue transition">Features</a>
+                <a href="#how-it-works" class="hover:text-mahaBlue transition">How It Works</a>
+                <a href="#departments" class="hover:text-mahaBlue transition">Departments</a>
+                <a href="#download" class="hover:text-mahaBlue transition">Mobile App</a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="flex items-center gap-3">
+                <button onclick="openDownloadModal()" class="bg-mahaOrange hover:bg-orange-600 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">Download App</span>
+                    <span class="sm:hidden">Get App</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-mahaLightBlue/70 via-white to-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Text Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 text-mahaOrange text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-mahaOrange animate-pulse"></span>
+                    Maharashtra's #1 Tender Alert App
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-mahaBlue leading-tight tracking-tight">
+                    Never Miss a <span class="text-mahaOrange">Maha Tender</span> Opportunity Again
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    <strong>SGS Maha Niveda</strong> brings every Maharashtra Government tender, corrigendum, BOQ, and contract award directly to your smartphone—fast, organized, and in real time.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <button onclick="openDownloadModal()" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-mahaBlue hover:bg-mahaDarkBlue text-white px-7 py-4 rounded-2xl font-bold shadow-xl hover:shadow-2xl transition transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-google-play text-2xl text-mahaOrange"></i>
+                        <div class="text-left leading-none">
+                            <div class="text-[10px] font-semibold uppercase text-blue-200">Download On</div>
+                            <div class="text-base font-extrabold">Google Play Store</div>
+                        </div>
+                    </button>
+                    <button onclick="openDownloadModal()" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-mahaOrange hover:bg-orange-600 text-white px-7 py-4 rounded-2xl font-bold shadow-xl hover:shadow-2xl transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-file-arrow-down text-2xl"></i>
+                        <div class="text-left leading-none">
+                            <div class="text-[10px] font-semibold uppercase text-orange-100">Direct Install</div>
+                            <div class="text-base font-extrabold">Download APK (v2.4)</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs sm:text-sm font-semibold text-slate-500">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-emerald-600"></i> 100% Verified Alerts</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-500"></i> 4.8/5 Rating</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-users text-mahaBlue"></i> 85,000+ Contractors</span>
+                </div>
+            </div>
+
+            <!-- Right Phone App Mockup -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-72 sm:w-80 bg-mahaDarkBlue rounded-[2.5rem] p-3 shadow-2xl border-4 border-slate-800">
+                    <!-- Phone Notch -->
+                    <div class="w-28 h-5 bg-slate-800 rounded-b-2xl mx-auto mb-2"></div>
+                    <!-- Screen -->
+                    <div class="bg-slate-50 rounded-[1.8rem] overflow-hidden text-left">
+                        <!-- App Header -->
+                        <div class="bg-mahaBlue text-white px-4 py-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-[10px] text-orange-300 font-semibold uppercase">SGS Maha Niveda</div>
+                                <div class="text-sm font-bold">Live Tender Alerts</div>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+                                <i class="fa-solid fa-bell text-mahaOrange text-xs"></i>
+                            </div>
+                        </div>
+                        <!-- App Cards -->
+                        <div class="p-3.5 space-y-3">
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-start gap-2">
+                                    <span class="text-[10px] font-bold bg-orange-100 text-mahaOrange px-2 py-0.5 rounded-full">PWD • Pune</span>
+                                    <span class="text-[10px] text-slate-400">2m ago</span>
+                                </div>
+                                <p class="text-xs font-bold text-mahaBlue mt-1.5 leading-snug">SH-114 Road Widening & Drain Work</p>
+                                <div class="flex justify-between items-center mt-2 text-[11px]">
+                                    <span class="font-bold text-slate-700">₹ 4.85 Cr</span>
+                                    <span class="text-mahaOrange font-semibold">Closes 28 Dec</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-start gap-2">
+                                    <span class="text-[10px] font-bold bg-blue-100 text-mahaBlue px-2 py-0.5 rounded-full">BMC • Mumbai</span>
+                                    <span class="text-[10px] text-slate-400">14m ago</span>
+                                </div>
+                                <p class="text-xs font-bold text-mahaBlue mt-1.5 leading-snug">Smart LED Street Lights Ward H/West</p>
+                                <div class="flex justify-between items-center mt-2 text-[11px]">
+                                    <span class="font-bold text-slate-700">₹ 1.92 Cr</span>
+                                    <span class="text-mahaOrange font-semibold">Closes 26 Dec</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-start gap-2">
+                                    <span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">MSEDCL • Nagpur</span>
+                                    <span class="text-[10px] text-slate-400">1h ago</span>
+                                </div>
+                                <p class="text-xs font-bold text-mahaBlue mt-1.5 leading-snug">33/11 kV Substation AMC Contract</p>
+                                <div class="flex justify-between items-center mt-2 text-[11px]">
+                                    <span class="font-bold text-slate-700">₹ 1.15 Cr</span>
+                                    <span class="text-mahaOrange font-semibold">Closes 24 Dec</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- App Bottom Nav -->
+                        <div class="bg-white border-t border-slate-100 px-6 py-2.5 flex justify-between text-slate-400 text-sm">
+                            <i class="fa-solid fa-house text-mahaOrange"></i>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <i class="fa-solid fa-bookmark"></i>
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="bg-mahaBlue text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-mahaOrange">14,800+</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-1 font-medium">Active Live Tenders</div>
+            </div>
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-white">36</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-1 font-medium">Districts Covered</div>
+            </div>
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-mahaOrange">85K+</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-1 font-medium">App Downloads</div>
+            </div>
+            <div>
+                <div class="text-3xl sm:text-4xl font-black text-white">24/7</div>
+                <div class="text-xs sm:text-sm text-blue-100 mt-1 font-medium">Instant Notifications</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-mahaOrange font-bold text-xs uppercase tracking-widest">Why Choose SGS Maha Niveda</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-mahaBlue mt-2">Everything Bidders Need in One App</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Designed for contractors, suppliers, and MSMEs across Maharashtra to find and win government tenders faster.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-mahaOrange/10 text-mahaOrange flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">Instant Push & SMS Alerts</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Receive real-time notifications the moment a tender matching your category, budget, or district is published.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-mahaBlue/10 text-mahaBlue flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">One-Tap Document Download</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Download NIT, BOQ, and technical specifications directly to your phone without slow portal navigation.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-filter"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">Smart District & Dept Filters</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Filter tenders effortlessly by PWD, BMC, WRD, MSEDCL, PMC, Zilla Parishad, and all 36 Maharashtra districts.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">Corrigendum Tracking</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Never get caught off guard by date extensions or tender modifications. Track all corrigendums automatically.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">Save & Share Favorites</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Bookmark important tenders and share details with your team or partners directly via WhatsApp in one click.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">English & Marathi Support</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Built for local convenience with clean navigation and support for both English and Marathi tender notices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 bg-mahaLightBlue/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-mahaOrange font-bold text-xs uppercase tracking-widest">Simple Process</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-mahaBlue mt-2">Start Tracking in 3 Easy Steps</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+                    <div class="w-14 h-14 rounded-full bg-mahaBlue text-white font-black text-xl flex items-center justify-center mx-auto mb-5 shadow-md">1</div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">Download the App</h3>
+                    <p class="text-sm text-slate-600">Install SGS Maha Niveda from Google Play Store or download the verified APK directly.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+                    <div class="w-14 h-14 rounded-full bg-mahaOrange text-white font-black text-xl flex items-center justify-center mx-auto mb-5 shadow-md">2</div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">Select Your Preferences</h3>
+                    <p class="text-sm text-slate-600">Choose your work categories, preferred departments, and Maharashtra districts.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+                    <div class="w-14 h-14 rounded-full bg-mahaBlue text-white font-black text-xl flex items-center justify-center mx-auto mb-5 shadow-md">3</div>
+                    <h3 class="text-lg font-bold text-mahaBlue mb-2">Get Instant Alerts</h3>
+                    <p class="text-sm text-slate-600">Receive real-time notifications, download tender PDFs, and submit your bids on time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Covered Departments -->
+    <section id="departments" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Covering Major Maharashtra Government Departments</p>
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">PWD Maharashtra</span>
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">BMC Mumbai</span>
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">MSEDCL (Mahavitaran)</span>
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">Water Resources (WRD)</span>
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">PMC Pune</span>
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">Zilla Parishad</span>
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">MSRDC</span>
+                <span class="px-5 py-2.5 rounded-full bg-slate-100 text-mahaBlue font-bold text-sm">MHADA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Download CTA Section -->
+    <section id="download" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto bg-gradient-to-r from-mahaBlue via-blue-900 to-mahaDarkBlue rounded-3xl p-8 sm:p-14 text-white shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-8 space-y-4 text-center md:text-left">
+                <h2 class="text-3xl sm:text-4xl font-black leading-tight">
+                    Ready to Win More <span class="text-mahaOrange">Maha Tenders?</span>
+                </h2>
+                <p class="text-blue-100 text-sm sm:text-base max-w-xl">
+                    Join 85,000+ contractors using SGS Maha Niveda for daily tender updates, instant PDF access, and smart deadline reminders.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
+                    <button onclick="openDownloadModal()" class="flex items-center gap-3 bg-white text-mahaBlue hover:bg-slate-100 px-6 py-3.5 rounded-xl font-bold shadow-lg transition">
+                        <i class="fa-brands fa-google-play text-2xl text-green-600"></i>
+                        <div class="text-left leading-none">
+                            <div class="text-[10px] uppercase text-slate-500 font-semibold">GET IT ON</div>
+                            <div class="text-base font-extrabold">Google Play</div>
+                        </div>
+                    </button>
+                    <button onclick="openDownloadModal()" class="flex items-center gap-3 bg-mahaOrange hover:bg-orange-600 text-white px-6 py-3.5 rounded-xl font-bold shadow-lg transition">
+                        <i class="fa-solid fa-download text-xl"></i>
+                        <div class="text-left leading-none">
+                            <div class="text-[10px] uppercase text-orange-100 font-semibold">DIRECT INSTALL</div>
+                            <div class="text-base font-extrabold">Download APK</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="md:col-span-4 flex justify-center">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 p-5 rounded-2xl text-center">
+                    <div class="bg-white p-3 rounded-xl inline-block mb-2">
+                        <svg class="w-28 h-28 text-mahaBlue" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h1v2h-1v-2zm-3 0h2v2h-2v-2zm3 3h3v3h-3v-3zm-3 2h2v1h-2v-1zm-2-2h2v3h-2v-3zm0-3h1v2h-1v-2zm4-2h1v1h-1v-1zm-1 0h1v1h-1v-1zm2 0h1v1h-1v-1zm-6-2h1v1h-1V9zm2 0h1v1h-1V9zm-6 2h2v1H7v-1zm-4 0h1v1H3v-1zm0-2h1v1H3V9zm2 0h1v1H5V9zm4 0h1v1H9V9z"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-bold text-white">Scan to Install</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-mahaDarkBlue text-slate-400 text-sm py-10 px-4 border-t-4 border-mahaOrange">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <div class="text-white font-bold text-base">SGS Maha Niveda — Maha Tenders</div>
+                <p class="text-xs mt-1">© 2026 All Rights Reserved. Support: support@sgsmahaniveda.in</p>
+            </div>
+            <div class="flex space-x-4 text-xs font-medium">
+                <a href="#" class="hover:text-mahaOrange transition">Privacy Policy</a>
+                <a href="#" class="hover:text-mahaOrange transition">Terms of Service</a>
+                <a href="#" class="hover:text-mahaOrange transition">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeDownloadModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="text-center space-y-3">
+                <div class="w-16 h-16 bg-mahaLightBlue rounded-2xl flex items-center justify-center mx-auto">
+                    <i class="fa-solid fa-mobile-screen-button text-3xl text-mahaOrange"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-mahaBlue">Download SGS Maha Niveda</h3>
+                <p class="text-sm text-slate-600">Choose your preferred option to install the mobile app.</p>
+                <div class="space-y-3 pt-2">
+                    <button onclick="simulateDownload('Google Play Store')" class="w-full flex items-center justify-center gap-3 bg-mahaBlue hover:bg-mahaDarkBlue text-white font-bold py-3 rounded-xl transition shadow">
+                        <i class="fa-brands fa-google-play text-lg text-mahaOrange"></i> Google Play Store
+                    </button>
+                    <button onclick="simulateDownload('SGS_MahaNiveda_v2.4.apk')" class="w-full flex items-center justify-center gap-3 bg-mahaOrange hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition shadow">
+                        <i class="fa-solid fa-download"></i> Direct Download APK (v2.4)
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400 pt-2">Safe & Verified • Size: 18.4 MB • Android 8.0+</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-mahaDarkBlue text-white px-5 py-3 rounded-xl shadow-2xl border-l-4 border-mahaOrange text-sm font-medium hidden z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-mahaOrange"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        function openDownloadModal() {
+            const modal = document.getElementById('download-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById('download-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let toastTimer;
+        function simulateDownload(source) {
+            closeDownloadModal();
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = `Starting download from ${source}...`;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+    </script>
+</body>
+</html>
